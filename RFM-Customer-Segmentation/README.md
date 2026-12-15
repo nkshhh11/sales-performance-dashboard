@@ -1,22 +1,27 @@
-# RFM Customer Segmentation — HCL Tech Submission
+# RFM Customer Segmentation
 
-**Submitted by:** Prashant Verma  
-**Programme:** B.Tech, Computer Science & Engineering  
-**Institution:** ABES Engineering College
+Academic demonstration of Recency, Frequency and Monetary analysis using Python, pandas and Streamlit.
 
-This folder groups the RFM Customer Segmentation submission materials separately from the Sales Performance Dashboard project.
+> **Data honesty:** the downloadable local package contains a synthetic demo dataset. It is not an HCLTech client dataset or real customer data. Metrics are illustrative only.
 
-## Contents
-- `notebooks/RFM_Customer_Segmentation_Analysis.ipynb` — demonstration notebook for cleaning, RFM calculation, quartile scoring, segments and exports.
-- `docs/` — SRS DOCX/PDF are available in the submission package; binary copies are not yet committed here.
-- `presentation/` — project presentation is available in the submission package; binary copy is not yet committed here.
-- `analysis/` — KPI/submission details workbook is available in the submission package; binary copy is not yet committed here.
+## Features
+- CSV validation and cleaning; cancelled and invalid transactions excluded
+- Customer-level RFM aggregation and quintile scoring
+- Rule-based segments: Champions, Loyal Customers, Potential Loyalists, At Risk, Hibernating / Lost
+- Streamlit dashboard, CSV export, SQLite example and unit tests
 
 ## Run
-Open the notebook in Jupyter/VS Code and execute cells in order. Install dependencies from `requirements.txt` first.
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python run_pipeline.py
+streamlit run app/streamlit_app.py
+python -m unittest discover -s tests -v
+```
 
-## Important limitations
-The notebook uses a synthetic fallback dataset when no cleaned transaction CSV is present. The analysis is a demonstration, not verified HCL/customer data. The full Python source pipeline, Streamlit app, SQL scripts and automated test suite were not available in this chat workspace, so this README does not claim they are included.
+Input columns: `OrderID, CustomerID, OrderDate, Quantity, UnitPrice, Status`.
 
-## Repository location
-https://github.com/nkshhh11/sales-performance-dashboard/tree/main/RFM-Customer-Segmentation
+Recency is days since last purchase (lower is better); Frequency is distinct completed orders; Monetary is sum of quantity × unit price. Snapshot defaults to one day after the latest transaction.
+
+See `docs/PROJECT_NOTES.md` for scope and submission caveats.
